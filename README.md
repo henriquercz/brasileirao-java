@@ -45,3 +45,9 @@ O script cria o banco `brasileirao` e a tabela `time`.
 ```
 
 No cadastro, escolha entre time tradicional (tem quantidade de títulos) e emergente (tem anos na Série A). A força final é a força base mais um bônus: até 5 pontos pelos títulos ou até 3 pontos pelos anos na Série A.
+
+## Diagrama de classes
+
+![Diagrama de classes](docs/diagrama.png)
+
+Fonte do diagrama: [docs/diagrama.puml](docs/diagrama.puml)

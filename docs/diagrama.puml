@@ -1,0 +1,87 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+
+abstract class Time {
+  - Integer id
+  - String nome
+  - String sigla
+  - String cidade
+  - Integer forca
+  + Time(String nome, String sigla, String cidade, Integer forca)
+  + {abstract} Integer getForcaFinal()
+  + String toString()
+}
+
+class TimeTradicional {
+  - Integer qtdTitulos
+  + TimeTradicional(String nome, String sigla, String cidade, Integer forca, Integer qtdTitulos)
+  + Integer getForcaFinal()
+}
+
+class TimeEmergente {
+  - Integer anosSerieA
+  + TimeEmergente(String nome, String sigla, String cidade, Integer forca, Integer anosSerieA)
+  + Integer getForcaFinal()
+}
+
+class Partida {
+  - Time mandante
+  - Time visitante
+  - Integer golsMandante
+  - Integer golsVisitante
+  - Integer rodada
+  + String toString()
+}
+
+class LinhaTabela {
+  - Time time
+  - Integer pontos
+  - Integer jogos
+  - Integer vitorias
+  - Integer empates
+  - Integer derrotas
+  - Integer golsPro
+  - Integer golsContra
+  + void registrarPartida(Integer golsPro, Integer golsContra)
+  + Integer getSaldo()
+}
+
+class Brasileirao {
+  - List<Time> times
+  - List<Partida> partidas
+  - Integer rodadaAtual
+  + void adicionarTime(Time time)
+  + List<Partida> simularRodada()
+  + List<LinhaTabela> classificar()
+}
+
+class TimeDao {
+  + void salvar(Time time)
+  + List<Time> listar()
+  + List<Time> buscar(String termo)
+  - Time montarTime(ResultSet resultado)
+}
+
+class Conexao {
+  + {static} Connection abrir()
+}
+
+class DadosInvalidosException
+
+class Main {
+  + {static} void main(String[] args)
+}
+
+Time <|-- TimeTradicional
+Time <|-- TimeEmergente
+Brasileirao o-- "0..*" Time
+Brasileirao o-- "0..*" Partida
+Partida --> Time
+LinhaTabela --> Time
+TimeDao ..> Time
+TimeDao ..> Conexao
+Main --> Brasileirao
+Main --> TimeDao
+Main ..> DadosInvalidosException
+@enduml
