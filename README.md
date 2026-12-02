@@ -2,6 +2,14 @@
 
 Projeto individual de Java que simula um campeonato brasileiro pelo terminal. Os times ficam salvos em um banco MySQL e as rodadas são sorteadas na hora.
 
+## Funcionalidades
+
+- Cadastro de times tradicionais e emergentes
+- Listagem de todos os times salvos no banco
+- Busca por nome ou sigla
+- Simulação de rodada com resultados aleatórios
+- Classificação com pontos, saldo de gols e posição
+
 ## Tecnologias
 
 - Java 21
@@ -9,11 +17,11 @@ Projeto individual de Java que simula um campeonato brasileiro pelo terminal. Os
 - MySQL 8
 - JDBC (`mysql-connector-j`)
 
-## Como executar
+## Diagrama de classes
 
-```bash
-mvn compile exec:java
-```
+![Diagrama de classes](docs/diagrama.png)
+
+Fonte do diagrama: [docs/diagrama.puml](docs/diagrama.puml)
 
 ## Banco de dados
 
@@ -25,13 +33,20 @@ mysql -u root -p < banco/script.sql
 
 O script cria o banco `brasileirao` e a tabela `time`.
 
-## Funcionalidades
+### Conexão
 
-- Cadastro de times tradicionais e emergentes
-- Listagem de todos os times salvos no banco
-- Busca por nome ou sigla
-- Simulação de rodada com resultados aleatórios
-- Classificação com pontos, saldo de gols e posição
+A classe `Conexao` usa as variáveis de ambiente `DB_USER` e `DB_PASSWORD`. O padrão do usuário é `root`.
+
+```bash
+export DB_USER=root
+export DB_PASSWORD='sua_senha'
+```
+
+## Como executar
+
+```bash
+mvn compile exec:java
+```
 
 ## Menu
 
@@ -46,8 +61,28 @@ O script cria o banco `brasileirao` e a tabela `time`.
 
 No cadastro, escolha entre time tradicional (tem quantidade de títulos) e emergente (tem anos na Série A). A força final é a força base mais um bônus: até 5 pontos pelos títulos ou até 3 pontos pelos anos na Série A.
 
-## Diagrama de classes
+## Estrutura
 
-![Diagrama de classes](docs/diagrama.png)
+```text
+src/main/java/school/sptech/
+├── Main.java
+├── Time.java
+├── TimeTradicional.java
+├── TimeEmergente.java
+├── Partida.java
+├── LinhaTabela.java
+├── Brasileirao.java
+├── TimeDao.java
+├── Conexao.java
+└── DadosInvalidosException.java
+```
 
-Fonte do diagrama: [docs/diagrama.puml](docs/diagrama.puml)
+## Observações
+
+- As rodadas são simuladas em memória. Os times ficam no banco.
+- A tabela de classificação é calculada a partir das partidas da sessão.
+- O script SQL pode ser executado mais de uma vez; ele usa `IF NOT EXISTS`.
+
+## Autor
+
+Henrique Chagas
