@@ -21,7 +21,7 @@ Projeto individual de Java que simula um campeonato brasileiro pelo terminal. Os
 
 ![Diagrama de classes](docs/diagrama.png)
 
-Fonte do diagrama: [docs/diagrama.puml](docs/diagrama.puml)
+Fonte do diagrama: [docs/diagrama.svg](docs/diagrama.svg)
 
 ## Banco de dados
 

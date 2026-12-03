@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#000000">
+<polygon points="780,221 772,230 780,239 788,230" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<polyline points="780,239 780,380" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="795" y="350" font-size="11" text-anchor="middle">0..*</text>
+<polygon points="560,190 551,182 542,190 551,198" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<polyline points="542,190 460,190 460,360 200,360 200,380" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="208" y="351" font-size="11" text-anchor="middle">0..*</text>
+<polyline points="420,460 560,460" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="436" y="452" font-size="11" text-anchor="start">mandante / visitante</text>
+<polyline points="1120,500 1000,500" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="1104" y="492" font-size="11" text-anchor="middle">1</text>
+<polyline points="240,172 240,240" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="234,228 240,240 246,228" fill="none" stroke="#000" stroke-width="1.5"/>
+<polyline points="440,90 490,90 490,330 680,330 680,380" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="674,368 680,380 686,368" fill="none" stroke="#000" stroke-width="1.5"/>
+<polygon points="780,585 770,601 790,601" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<polyline points="780,601 780,650" fill="none" stroke="#000" stroke-width="1.5"/>
+<polyline points="590,650 1070,650" fill="none" stroke="#000" stroke-width="1.5"/>
+<polyline points="590,650 590,700" fill="none" stroke="#000" stroke-width="1.5"/>
+<polyline points="1070,650 1070,700" fill="none" stroke="#000" stroke-width="1.5"/>
+<rect x="40" y="40" width="400" height="132" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="240.0" y="60" font-size="16" font-weight="bold" text-anchor="middle">TimeDao</text>
+<line x1="40" y1="70" x2="440" y2="70" stroke="#000" stroke-width="1.5"/>
+<text x="50" y="87" font-size="13">+ salvar(time: Time): void</text>
+<text x="50" y="111" font-size="13">+ listar(): List&lt;Time&gt;</text>
+<text x="50" y="135" font-size="13">+ buscar(termo: String): List&lt;Time&gt;</text>
+<text x="50" y="159" font-size="13">- montarTime(resultado: ResultSet): Time</text>
+<rect x="40" y="240" width="400" height="60" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="240.0" y="260" font-size="16" font-weight="bold" text-anchor="middle">Conexao</text>
+<line x1="40" y1="270" x2="440" y2="270" stroke="#000" stroke-width="1.5"/>
+<text x="50" y="287" font-size="13">+ abrir(): Connection</text>
+<rect x="560" y="40" width="440" height="181" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="780.0" y="60" font-size="16" font-weight="bold" text-anchor="middle">Brasileirao</text>
+<line x1="560" y1="70" x2="1000" y2="70" stroke="#000" stroke-width="1.5"/>
+<text x="570" y="87" font-size="13">- times: List&lt;Time&gt;</text>
+<text x="570" y="111" font-size="13">- partidas: List&lt;Partida&gt;</text>
+<text x="570" y="135" font-size="13">- rodadaAtual: Integer</text>
+<line x1="560" y1="142" x2="1000" y2="142" stroke="#000" stroke-width="1.5"/>
+<text x="570" y="160" font-size="13">+ adicionarTime(time: Time): void</text>
+<text x="570" y="184" font-size="13">+ simularRodada(): List&lt;Partida&gt;</text>
+<text x="570" y="208" font-size="13">+ classificar(): List&lt;LinhaTabela&gt;</text>
+<rect x="1120" y="290" width="440" height="277" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="1340.0" y="310" font-size="16" font-weight="bold" text-anchor="middle">LinhaTabela</text>
+<line x1="1120" y1="320" x2="1560" y2="320" stroke="#000" stroke-width="1.5"/>
+<text x="1130" y="337" font-size="13">- time: Time</text>
+<text x="1130" y="361" font-size="13">- pontos: Integer</text>
+<text x="1130" y="385" font-size="13">- jogos: Integer</text>
+<text x="1130" y="409" font-size="13">- vitorias: Integer</text>
+<text x="1130" y="433" font-size="13">- empates: Integer</text>
+<text x="1130" y="457" font-size="13">- derrotas: Integer</text>
+<text x="1130" y="481" font-size="13">- golsPro: Integer</text>
+<text x="1130" y="505" font-size="13">- golsContra: Integer</text>
+<line x1="1120" y1="512" x2="1560" y2="512" stroke="#000" stroke-width="1.5"/>
+<text x="1130" y="530" font-size="13">+ registrarPartida(golsPro: Integer, golsContra: Integer): void</text>
+<text x="1130" y="554" font-size="13">+ getSaldo(): Integer</text>
+<rect x="40" y="380" width="380" height="181" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="230.0" y="400" font-size="16" font-weight="bold" text-anchor="middle">Partida</text>
+<line x1="40" y1="410" x2="420" y2="410" stroke="#000" stroke-width="1.5"/>
+<text x="50" y="427" font-size="13">- mandante: Time</text>
+<text x="50" y="451" font-size="13">- visitante: Time</text>
+<text x="50" y="475" font-size="13">- golsMandante: Integer</text>
+<text x="50" y="499" font-size="13">- golsVisitante: Integer</text>
+<text x="50" y="523" font-size="13">- rodada: Integer</text>
+<line x1="40" y1="530" x2="420" y2="530" stroke="#000" stroke-width="1.5"/>
+<text x="50" y="548" font-size="13">+ toString(): String</text>
+<rect x="560" y="380" width="440" height="205" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="780.0" y="400" font-size="16" font-weight="bold" text-anchor="middle" font-style="italic">Time</text>
+<line x1="560" y1="410" x2="1000" y2="410" stroke="#000" stroke-width="1.5"/>
+<text x="570" y="427" font-size="13">- id: Integer</text>
+<text x="570" y="451" font-size="13">- nome: String</text>
+<text x="570" y="475" font-size="13">- sigla: String</text>
+<text x="570" y="499" font-size="13">- cidade: String</text>
+<text x="570" y="523" font-size="13">- forca: Integer</text>
+<line x1="560" y1="530" x2="1000" y2="530" stroke="#000" stroke-width="1.5"/>
+<text x="570" y="548" font-size="13" font-style="italic">+ getForcaFinal(): Integer</text>
+<text x="570" y="572" font-size="13">+ toString(): String</text>
+<rect x="380" y="700" width="420" height="85" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="590.0" y="720" font-size="16" font-weight="bold" text-anchor="middle">TimeTradicional</text>
+<line x1="380" y1="730" x2="800" y2="730" stroke="#000" stroke-width="1.5"/>
+<text x="390" y="747" font-size="13">- qtdTitulos: Integer</text>
+<line x1="380" y1="754" x2="800" y2="754" stroke="#000" stroke-width="1.5"/>
+<text x="390" y="772" font-size="13">+ getForcaFinal(): Integer</text>
+<rect x="860" y="700" width="420" height="85" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+<text x="1070.0" y="720" font-size="16" font-weight="bold" text-anchor="middle">TimeEmergente</text>
+<line x1="860" y1="730" x2="1280" y2="730" stroke="#000" stroke-width="1.5"/>
+<text x="870" y="747" font-size="13">- anosSerieA: Integer</text>
+<line x1="860" y1="754" x2="1280" y2="754" stroke="#000" stroke-width="1.5"/>
+<text x="870" y="772" font-size="13">+ getForcaFinal(): Integer</text>
+</g></svg>
